@@ -1,0 +1,52 @@
+:root {
+  /* ── Base palette ─────────────────────────────── */
+  --bg-base:     #080810;
+  --bg-layer1:   #0f0f1a;
+  --bg-elevated: rgba(255, 255, 255, 0.04);
+
+  /* ── Liquiglass ───────────────────────────────── */
+  --glass-bg:        rgba(12, 12, 28, 0.72);
+  --glass-bg-hover:  rgba(255, 255, 255, 0.06);
+  --glass-bg-active: rgba(255, 255, 255, 0.09);
+  --glass-border:    rgba(255, 255, 255, 0.08);
+  --glass-border-hi: rgba(255, 255, 255, 0.18);
+  --glass-blur-sm:   blur(8px);
+  --glass-blur-md:   blur(20px);
+  --glass-blur-lg:   blur(36px);
+  --glass-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glass-shadow-deep:
+    0 16px 48px rgba(0, 0, 0, 0.70),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  /* ── Accent ───────────────────────────────────── */
+  --accent:       #6366f1;
+  --accent-light: #818cf8;
+  --accent-glow:  rgba(99, 102, 241, 0.28);
+  --accent-muted: rgba(99, 102, 241, 0.15);
+
+  /* ── Text ─────────────────────────────────────── */
+  --text:        rgba(255, 255, 255, 0.90);
+  --text-2:      rgba(255, 255, 255, 0.60);
+  --text-muted:  rgba(255, 255, 255, 0.35);
+
+  /* ── Radius ───────────────────────────────────── */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+
+  /* ── Spacing ──────────────────────────────────── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* ── Transitions ──────────────────────────────── */
+  --t-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}

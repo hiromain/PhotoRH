@@ -1,0 +1,327 @@
+@import './variables.css';
+
+/* ── Reset ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-base);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ── Liquiglass primitives ──────────────────────────────────────────────────── */
+.glass {
+  background:               var(--glass-bg);
+  backdrop-filter:          var(--glass-blur-md);
+  -webkit-backdrop-filter:  var(--glass-blur-md);
+  border:                   1px solid var(--glass-border);
+  box-shadow:               var(--glass-shadow);
+  border-radius:            var(--r-md);
+}
+
+.glass-deep {
+  background:               rgba(10, 10, 20, 0.82);
+  backdrop-filter:          var(--glass-blur-lg);
+  -webkit-backdrop-filter:  var(--glass-blur-lg);
+  border:                   1px solid var(--glass-border-hi);
+  box-shadow:               var(--glass-shadow-deep);
+  border-radius:            var(--r-lg);
+}
+
+/* ── App shell ──────────────────────────────────────────────────────────────── */
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 1fr;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────────── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid var(--glass-border);
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04) 0%,
+    rgba(255,255,255,0.02) 100%
+  );
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+}
+
+.sidebar-section { padding: var(--sp-4); }
+
+.sidebar-section + .sidebar-section {
+  border-top: 1px solid var(--glass-border);
+}
+
+.sidebar-section h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-2);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background var(--t-fast);
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.sidebar-item:hover  { background: var(--glass-bg-hover); color: var(--text); }
+.sidebar-item.active { background: var(--accent-muted); color: var(--accent-light); }
+
+/* ── Main content ───────────────────────────────────────────────────────────── */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--sp-4);
+  gap: var(--sp-4);
+}
+
+.main-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+/* ── Photo grid scroll container ───────────────────────────────────────────── */
+.photo-grid-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.12) transparent;
+}
+
+.photo-grid-scroll::-webkit-scrollbar         { width: 5px; }
+.photo-grid-scroll::-webkit-scrollbar-track   { background: transparent; }
+.photo-grid-scroll::-webkit-scrollbar-thumb   {
+  background: rgba(255,255,255,0.12);
+  border-radius: 3px;
+}
+
+/* ── Photo card ─────────────────────────────────────────────────────────────── */
+.photo-card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 192px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    border-color var(--t-fast),
+    transform    var(--t-fast),
+    box-shadow   var(--t-fast);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card:hover {
+  border-color: var(--glass-border-hi);
+  transform:    scale(1.02);
+  box-shadow:   0 8px 24px rgba(0,0,0,0.5);
+}
+
+.photo-card.selected {
+  border-color: var(--accent);
+  box-shadow:   0 0 0 2px var(--accent-glow), 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.photo-card__overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: var(--sp-2) var(--sp-2);
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+
+.photo-card:hover .photo-card__overlay,
+.photo-card.selected .photo-card__overlay { opacity: 1; }
+
+.photo-card__filename {
+  font-size: 11px;
+  color: rgba(255,255,255,0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  color: var(--text);
+  transition:
+    background    var(--t-fast),
+    border-color  var(--t-fast),
+    transform     var(--t-fast);
+  user-select: none;
+}
+
+.btn:hover  { background: var(--glass-bg-hover); border-color: var(--glass-border-hi); }
+.btn:active { background: var(--glass-bg-active); transform: scale(0.97); }
+
+.btn-accent {
+  background:   var(--accent-muted);
+  border-color: var(--accent-glow);
+  color:        var(--accent-light);
+}
+
+.btn-accent:hover {
+  background:   rgba(99,102,241,0.25);
+  border-color: var(--accent);
+}
+
+/* ── Tag badge ──────────────────────────────────────────────────────────────── */
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--r-xs);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+}
+
+.tag-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Progress bar ───────────────────────────────────────────────────────────── */
+.progress-track {
+  height: 3px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 999px;
+  transition: width 160ms ease;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* ── Modal ──────────────────────────────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  min-width: 340px;
+  max-width: 520px;
+  padding: var(--sp-6);
+  background: rgba(14, 14, 24, 0.92);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border-hi);
+  border-radius: var(--r-xl);
+  box-shadow: var(--glass-shadow-deep);
+}
+
+/* ── Input ──────────────────────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 7px 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--t-fast);
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* ── Scan progress bar (top-of-screen) ──────────────────────────────────────── */
+.scan-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border-bottom: 1px solid var(--glass-border);
+  font-size: 12px;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.scan-banner__bar { flex: 1; }
+
+/* ── Empty state ────────────────────────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: var(--sp-4);
+  color: var(--text-muted);
+}
+
+.empty-state h2 { font-size: 18px; font-weight: 600; color: var(--text-2); }
+.empty-state p  { font-size: 13px; max-width: 320px; text-align: center; }
